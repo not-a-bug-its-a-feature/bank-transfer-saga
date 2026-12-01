@@ -17,6 +17,33 @@ The goal is to explore how distributed transactions can be managed, how failures
 - Asynchronous processing
 - Failure recovery
 
+## Domain Model
+
+This project models bank-to-bank transfers within a single bank.
+
+The domain focuses on account balances, transfer operations, and the consistency of funds across accounts.
+
+```mermaid
+classDiagram
+    class Account {
+        +id
+        +accountNumber
+        +balance
+        +status
+    }
+
+    class Transfer {
+        +id
+        +sourceAccountId
+        +destinationAccountId
+        +amount
+        +status
+    }
+
+    Account "1" <-- "0..*" Transfer : source
+    Account "1" <-- "0..*" Transfer : destination
+```
+
 ## Status
 
 Work in Progress.
